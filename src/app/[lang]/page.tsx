@@ -7,10 +7,6 @@ import { isLang, LANGS, t } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
-export function generateStaticParams() {
-  return LANGS.map((lang) => ({ lang }));
-}
-
 export default async function PriceListPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
@@ -20,17 +16,30 @@ export default async function PriceListPage({ params }: { params: Promise<{ lang
   const L = t(lang, anchorText);
 
   return (
-    <main className="wrap">
+    <>
+    <a className="skip" href="#content">{L.skip}</a>
+    <main className="wrap" id="content">
       <header className="top">
-        <h1>Saloon – {L.title}</h1>
+        <h1 className="brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="Saloon Caffe Bar" width={470} height={254} />
+          <span className="sr-only">{L.title}</span>
+          <span className="brand-title" aria-hidden="true">{L.title}</span>
+        </h1>
         <nav aria-label="Language">
           {LANGS.map((l) => (
-            <Link key={l} href={`/${l}`} aria-current={l === lang ? "true" : undefined}>
+            <Link key={l} href={`/${l}`} lang={l} hrefLang={l} aria-current={l === lang ? "true" : undefined}>
               {l.toUpperCase()}
             </Link>
           ))}
         </nav>
       </header>
+
+      <nav className="jump" aria-label={L.groups}>
+        {list.map((g) => (
+          <a key={g.id} href={`#g${g.id}`}>{lang === "hr" ? g.nameHr : g.nameEn}</a>
+        ))}
+      </nav>
 
       {list.map((g) => (
         <section key={g.id} aria-labelledby={`g${g.id}`}>
@@ -72,5 +81,6 @@ export default async function PriceListPage({ params }: { params: Promise<{ lang
         </footer>
       )}
     </main>
+    </>
   );
 }

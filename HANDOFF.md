@@ -23,10 +23,10 @@ The last header is the "Sidrena cijena" (anchored price) and **auto-rolls monthl
 | 0 | Scaffold, Drizzle+PGlite, security headers, lint/typecheck/vitest/playwright | **done** |
 | 1 | Seed from PDF (125 items, 12 groups), public `/hr` `/en` pages, anchor label | **done** |
 | 2 | Login/logout, argon2id, rate limit, protected `/admin`, `create-admin` script | **done** |
-| 3 | CMS: edit all item fields inline (name HR/EN, qty, current + anchored price), price history + audit log, revalidate public page | **next** |
-| 4 | CMS: add/delete/reorder items, add/rename/hide/reorder groups | todo |
-| 5 | User management (admin only: create/disable users, roles, reset/change password, never remove last admin) | todo |
-| 6 | Styling (mobile-first, print stylesheet, a11y, Lighthouse ≥ 90) | todo |
+| 3 | CMS: edit all item fields inline (name HR/EN, qty, current + anchored price), price history + audit log, revalidate public page | **done** (unit-tested; no e2e for the admin form yet) |
+| 4 | CMS: add/delete/reorder items, add/rename/hide/reorder groups | **done** (unit + e2e, all passing) |
+| 5 | User management (admin only: create/disable users, roles, reset/change password, never remove last admin) | **done** (unit + e2e passing) |
+| 6 | Styling (mobile-first, print stylesheet, a11y, Lighthouse ≥ 90) | **done** (Lighthouse prod build: 100/100/100/100 on /hr and /en, mobile + desktop) |
 | 7 | Deploy to Vercel + Neon, env vars (`DATABASE_URL`, `AUTH_SECRET`), smoke tests | todo |
 
 Each phase ends with passing tests (unit/integration with Vitest on in-memory PGlite, e2e with Playwright).
@@ -48,8 +48,8 @@ npm install
 npm run seed
 npm run create-admin     # email + password (min 12 chars)
 npm run dev              # http://localhost:3000  (/hr, /en, /login)
-npm run check            # lint + typecheck + unit tests  (18 tests)
-npm run e2e              # 9 browser tests; first time: npx playwright install chromium
+npm run check            # lint + typecheck + unit tests  (34 tests)
+npm run e2e              # 12 browser tests (isolated: port 3100, .data/e2e); first time: npx playwright install chromium
 ```
 (In the cloud sandbox e2e needs `PW_CHROMIUM=/opt/pw-browsers/chromium`; not needed locally.)
 
@@ -61,3 +61,11 @@ Work is on branch `claude/hopeful-archimedes-kp9k1g` (3 commits ahead of `main`:
 - `npm install` reported audit warnings; run `npm audit` and review in Phase 7 at the latest.
 - Public page is `force-dynamic` for now; switch to cached + `revalidatePath` after CMS saves (Phase 3).
 - Security checklist to keep verifying: Zod validation on every action, authz in every server action, CSP header still to add (only basic headers exist), no secrets in repo.
+
+## Phase 6 notes
+- App Router now has two root layouts: `src/app/[lang]/layout.tsx` (public, `<html lang>` follows the URL) and `src/app/(cms)/layout.tsx` (admin + login). `/` redirects to `/hr` via `next.config.ts`; there is no `src/app/layout.tsx`.
+- Favicon: `src/app/icon.svg` (built from `resources/icon.svg` on a dark rounded square). Logo: `public/logo.png` (copy of `resources/logo.png`).
+- Public page: skip link, sticky "jump to group" bar, print stylesheet (A4, logo inverted), per-language title/description/hreflang.
+- Phase 7: public page is still `force-dynamic`. For Vercel consider ISR (`revalidate = 3600`, since the anchor label depends on the month) and re-check `revalidatePath` after CMS saves.
+- SEO: `SITE_URL` env var (see `.env.example`) feeds canonical/hreflang/sitemap/robots (`src/lib/site.ts`, `src/app/robots.ts`, `src/app/sitemap.ts`). **Set it to the real domain on Vercel in Phase 7.**
+- Lighthouse recipe: `PGLITE_DIR=.data/preview NEXT_DIST_DIR=.next-e2e` -> `npx next build && npx next start -p 3100`, then `npx lighthouse@13.6.0 http://localhost:3100/hr` (use an installed Chrome via `CHROME_PATH`). Delete `.next-e2e` afterwards so e2e's dev server starts clean.

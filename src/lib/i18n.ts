@@ -7,6 +7,6 @@ export const isLang = (s: string): s is Lang => (LANGS as string[]).includes(s);
 export function t(lang: Lang, anchorText?: string, today?: Date) {
   const date = anchorText?.trim() || anchorLabel(lang, today).date;
   return lang === "hr"
-    ? { title: "Cjenik", item: "Artikl", qty: "Količina", current: "Aktualna cijena", anchor: `Cijena ${date}`, anchorNote: "Sidrena cijena" }
-    : { title: "Price list", item: "Item", qty: "Quantity", current: "Current price", anchor: `Price ${date}`, anchorNote: "Anchored price" };
+    ? { title: "Cjenik", skip: "Preskoči na sadržaj", groups: "Skoči na grupu", item: "Artikl", qty: "Količina", current: "Aktualna cijena", anchor: `Cijena ${date}`, anchorNote: "Sidrena cijena" }
+    : { title: "Price list", skip: "Skip to content", groups: "Jump to group", item: "Item", qty: "Quantity", current: "Current price", anchor: `Price ${date}`, anchorNote: "Anchored price" };
 }

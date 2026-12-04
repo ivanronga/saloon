@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { requireUser } from "@/lib/auth/current";
 import { logoutAction } from "../login/actions";
 
@@ -10,7 +11,11 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   return (
     <main className="wrap">
       <header className="top">
-        <strong>Saloon admin</strong>
+        <span className="brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="Saloon Caffe Bar" width={470} height={254} />
+          <span className="brand-title">Admin</span>
+        </span>
         <span>
           {user.email} ({user.role})
           <form action={logoutAction} style={{ display: "inline", marginLeft: ".75rem" }}>
@@ -18,6 +23,12 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           </form>
         </span>
       </header>
+      <nav className="admin-nav" aria-label="Admin">
+        <Link href="/admin">Cjenik / Price list</Link>
+        {user.role === "admin" && <Link href="/admin/users">Korisnici / Users</Link>}
+        <Link href="/admin/settings">Postavke / Settings</Link>
+        <Link href="/admin/account">Moj račun / My account</Link>
+      </nav>
       {children}
     </main>
   );
