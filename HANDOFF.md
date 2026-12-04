@@ -27,7 +27,7 @@ The last header is the "Sidrena cijena" (anchored price) and **auto-rolls monthl
 | 4 | CMS: add/delete/reorder items, add/rename/hide/reorder groups | **done** (unit + e2e, all passing) |
 | 5 | User management (admin only: create/disable users, roles, reset/change password, never remove last admin) | **done** (unit + e2e passing) |
 | 6 | Styling (mobile-first, print stylesheet, a11y, Lighthouse ≥ 90) | **done** (Lighthouse prod build: 100/100/100/100 on /hr and /en, mobile + desktop) |
-| 7 | Deploy to Vercel + Neon, env vars (`DATABASE_URL`, `AUTH_SECRET`), smoke tests | todo |
+| 7 | Deploy to Vercel + Neon, env vars (`DATABASE_URL`, `SITE_URL`), smoke tests | code ready, README "Deploy" written; **owner still has to create the Vercel project + Neon DB** |
 
 Each phase ends with passing tests (unit/integration with Vitest on in-memory PGlite, e2e with Playwright).
 Suggested extras (not yet agreed): price history/audit log (in Phase 3), print/QR cjenik, CSV import/export, manual override of anchor date, optional 2FA, more languages.
