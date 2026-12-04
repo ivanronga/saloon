@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDb } from "@/lib/db";
-import { getPriceList, getSetting } from "@/lib/queries";
+import { getAnchorText, getPriceList, getSetting } from "@/lib/queries";
 import { formatMoney } from "@/lib/money";
 import { isLang, LANGS, t } from "@/lib/i18n";
 
@@ -15,9 +15,9 @@ export default async function PriceListPage({ params }: { params: Promise<{ lang
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const db = await getDb();
-  const [list, rawTexts] = await Promise.all([getPriceList(db), getSetting(db, "site_texts")]);
+  const [list, rawTexts, anchorText] = await Promise.all([getPriceList(db), getSetting(db, "site_texts"), getAnchorText(db)]);
   const texts = rawTexts ? JSON.parse(rawTexts) : null;
-  const L = t(lang);
+  const L = t(lang, anchorText);
 
   return (
     <main className="wrap">

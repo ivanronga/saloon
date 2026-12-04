@@ -14,6 +14,7 @@ The last header is the "Sidrena cijena" (anchored price) and **auto-rolls monthl
 - Auth: **own session code** (not Auth.js): argon2id (`@node-rs/argon2`), session token in HttpOnly SameSite=Lax cookie (Secure in prod), only sha256 of token stored, 7-day TTL, lockout after 5 failed logins / 15 min, identical errors for unknown/wrong/disabled. Roles: `admin`, `editor`. Authorization is checked server-side with `requireUser()` (middleware is only an optimistic gate).
 - Seed: PDF price → **anchored price**; current price starts equal; quantity is **free text** (`0,10 l`, `šal./cup`, empty for cocktails). Wine: `0,10 l` = glass, `1,00 l` = bottle (owner confirmed). Items have optional HR/EN notes.
 - All points in `seed/REVIEW.md` confirmed OK by owner (incl. my name "Žestoka pića / Spirits" for the shot list, brand spellings left as printed, my EN translations).
+- **Anchor date is now editable** (replaces auto-roll as the source): plain text field at `/admin/settings`, stored in `settings` key `anchor_text`, shown verbatim as `Cijena {text}` / `Price {text}`. Empty = falls back to the old auto date (`anchorLabel`). Validation in `src/lib/settings-schema.ts` (max 40 chars).
 - i18n: routes `/hr` and `/en`; `/` redirects by Accept-Language.
 
 ## Plan / status
@@ -47,8 +48,8 @@ npm install
 npm run seed
 npm run create-admin     # email + password (min 12 chars)
 npm run dev              # http://localhost:3000  (/hr, /en, /login)
-npm run check            # lint + typecheck + unit tests  (14 tests)
-npm run e2e              # 7 browser tests; first time: npx playwright install chromium
+npm run check            # lint + typecheck + unit tests  (18 tests)
+npm run e2e              # 9 browser tests; first time: npx playwright install chromium
 ```
 (In the cloud sandbox e2e needs `PW_CHROMIUM=/opt/pw-browsers/chromium`; not needed locally.)
 
