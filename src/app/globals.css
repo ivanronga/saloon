@@ -156,8 +156,17 @@ button:disabled { opacity: .6; cursor: progress; }
 }
 
 /* admin nav + users */
-.admin-nav { margin: -.5rem 0 1.25rem; }
-.admin-nav a { margin: 0; }
+.admin-nav { margin: -.5rem 0 1.25rem; flex-wrap: wrap; }
+.admin-nav a { margin: 0; white-space: nowrap; }
+.admin-user { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; justify-content: flex-end; min-width: 0; overflow-wrap: anywhere; }
+.admin-user form { margin: 0; }
+@media (max-width: 560px) {
+  .top { flex-wrap: wrap; }
+  .admin-user { width: 100%; justify-content: space-between; font-size: .85rem; }
+  .admin-nav a { padding: .45rem .8rem; }
+  .item-details > summary { flex-wrap: wrap; row-gap: .15rem; }
+  .summary-meta { flex-basis: 100%; margin-left: 0; }
+}
 select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: .45rem .6rem; }
 .user-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: .75rem .85rem; margin-bottom: .5rem; }
 .user-actions { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: .6rem; align-items: start; }

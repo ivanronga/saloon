@@ -16,9 +16,9 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           <img src="/logo.png" alt="Saloon Caffe Bar" width={470} height={254} />
           <span className="brand-title">Admin</span>
         </span>
-        <span>
-          {user.email} ({user.role})
-          <form action={logoutAction} style={{ display: "inline", marginLeft: ".75rem" }}>
+        <span className="admin-user">
+          <span>{user.email} ({user.role})</span>
+          <form action={logoutAction}>
             <button>Odjava / Sign out</button>
           </form>
         </span>
